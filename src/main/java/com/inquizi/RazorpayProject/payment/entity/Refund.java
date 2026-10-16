@@ -1,5 +1,6 @@
 package com.inquizi.RazorpayProject.payment.entity;
 
+import com.inquizi.RazorpayProject.common.entity.BaseEntity;
 import com.inquizi.RazorpayProject.common.entity.Money;
 import com.inquizi.RazorpayProject.common.enums.RefundStatus;
 import jakarta.persistence.*;
@@ -18,7 +19,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class Refund {
+public class Refund extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;

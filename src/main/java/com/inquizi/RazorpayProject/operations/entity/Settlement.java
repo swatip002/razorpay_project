@@ -1,5 +1,6 @@
 package com.inquizi.RazorpayProject.operations.entity;
 
+import com.inquizi.RazorpayProject.common.entity.BaseEntity;
 import com.inquizi.RazorpayProject.common.entity.Money;
 import com.inquizi.RazorpayProject.common.enums.SettlementStatus;
 import jakarta.persistence.*;
@@ -17,7 +18,7 @@ import java.util.UUID;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Settlement {
+public class Settlement extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

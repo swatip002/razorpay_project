@@ -1,5 +1,6 @@
 package com.inquizi.RazorpayProject.operations.entity;
 
+import com.inquizi.RazorpayProject.common.entity.BaseEntity;
 import com.inquizi.RazorpayProject.common.enums.WebhookEventStatus;
 import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -11,7 +12,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "webhook_event")
-public class WebHookEvent {
+public class WebHookEvent extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

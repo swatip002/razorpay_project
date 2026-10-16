@@ -7,6 +7,7 @@ import com.inquizi.RazorpayProject.merchant.dto.request.MerchantSignupRequest;
 import com.inquizi.RazorpayProject.merchant.dto.response.MerchantResponse;
 import com.inquizi.RazorpayProject.merchant.entity.AppUser;
 import com.inquizi.RazorpayProject.merchant.entity.Merchant;
+import com.inquizi.RazorpayProject.merchant.mapper.MerchantMapper;
 import com.inquizi.RazorpayProject.merchant.repository.AppUserRepository;
 import com.inquizi.RazorpayProject.merchant.repository.MerchantRepository;
 import com.inquizi.RazorpayProject.merchant.service.AuthService;
@@ -19,6 +20,7 @@ public class AuthServiceImpl implements AuthService {
 
     private final MerchantRepository merchantRepository;
     private final AppUserRepository appUserRepository;
+    private final MerchantMapper merchantMapper;
 
     @Override
     public MerchantResponse signup(MerchantSignupRequest request) {
@@ -27,13 +29,8 @@ public class AuthServiceImpl implements AuthService {
                     "DUPLICATE_MERCHANT_EMAIL",
                     "Merchant with email already exists: " + request.email());
         }
-        Merchant merchant = Merchant.builder()
-                .businessName(request.businessName())
-                .businessType(request.businessType())
-                .name(request.name())
-                .email(request.email())
-                .status(MerchantStatus.PENDING_KYC)
-                .build();
+        Merchant merchant = merchantMapper.toEntityFromSignupRequest(request);
+        merchant.setStatus(MerchantStatus.PENDING_KYC);
         merchant = merchantRepository.save(merchant);
 
         AppUser appUser = AppUser.builder()
@@ -44,8 +41,6 @@ public class AuthServiceImpl implements AuthService {
                 .build();
         appUserRepository.save(appUser);
 
-        return new MerchantResponse(merchant.getId(), merchant.getName(),
-                merchant.getEmail(), merchant.getBusinessName(),
-                merchant.getBusinessType(), merchant.getStatus());
+        return merchantMapper.toResponse(merchant);
     }
 }
