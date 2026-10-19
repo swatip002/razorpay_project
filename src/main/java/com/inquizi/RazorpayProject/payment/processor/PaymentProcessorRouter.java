@@ -1,0 +1,21 @@
+package com.inquizi.RazorpayProject.payment.processor;
+
+import com.inquizi.RazorpayProject.common.enums.PaymentMethod;
+import com.inquizi.RazorpayProject.payment.processor.dto.PaymentProcessorRequest;
+import com.inquizi.RazorpayProject.payment.processor.dto.PaymentProcessorResponse;
+import org.springframework.stereotype.Component;
+
+import java.util.Map;
+
+@Component
+public class PaymentProcessorRouter {
+    private Map<PaymentMethod, PaymentProcessor> paymentProcessors;
+
+    public PaymentProcessorResponse charge(PaymentProcessorRequest request){
+        PaymentProcessor paymentProcessor = paymentProcessors.get(request.method());
+        if(paymentProcessor == null){
+            throw new IllegalArgumentException("No payment processor registered for method: "+request.method());
+        }
+        return paymentProcessor.charge(request);
+    }
+}
