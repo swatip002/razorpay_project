@@ -30,7 +30,7 @@ public class Settlement extends BaseEntity {
     @Embedded
     @AttributeOverrides({
             @AttributeOverride(name = "amountUnits", column = @Column(name = "gross_amount_units", nullable = false)),
-            @AttributeOverride(name = "currency", column = @Column(name = "refund_amount_currency", nullable = false))
+            @AttributeOverride(name = "currency", column = @Column(name = "gross_amount_currency", nullable = false))
     })
     private Money grossAmount;
 

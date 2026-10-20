@@ -1,6 +1,10 @@
 package com.inquizi.RazorpayProject.payment.processor.dto;
 
-public interface PaymentProcessorResponse{
+public sealed interface PaymentProcessorResponse permits
+        PaymentProcessorResponse.Failure,
+        PaymentProcessorResponse.Pending,
+        PaymentProcessorResponse.Success
+{
 
     record Pending (String processorReference) implements PaymentProcessorResponse {}
     record Success (String processorReference, String bankReference) implements PaymentProcessorResponse {}

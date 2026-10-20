@@ -1,14 +1,13 @@
 package com.inquizi.RazorpayProject.vault.entity;
 
 import com.inquizi.RazorpayProject.common.entity.BaseEntity;
-import jakarta.persistence.Column;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+@Entity
+@Table(name = "vault_card")
 public class VaultCard extends BaseEntity {
 
     @Id

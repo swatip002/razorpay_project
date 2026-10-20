@@ -1,11 +1,13 @@
 package com.inquizi.RazorpayProject.payment.gateway;
 
+import com.inquizi.RazorpayProject.common.enums.PaymentMethod;
 import com.inquizi.RazorpayProject.payment.gateway.dto.PaymentRequest;
 import com.inquizi.RazorpayProject.payment.gateway.dto.PaymentResult;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
+import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
@@ -20,5 +22,13 @@ public class PaymentGatewayRouter {
             throw new IllegalArgumentException("No payment adapter registered for method: "+request.method());
         }
         return adapter.initiate(request);
+    }
+
+    public PaymentResult capture(PaymentMethod method, UUID paymentId){
+        PaymentAdapter adapter = paymentAdapters.get(method);
+        if(adapter == null){
+            throw new IllegalArgumentException("No payment adapter registered for method: "+method);
+        }
+        return adapter.capture(paymentId);
     }
 }
