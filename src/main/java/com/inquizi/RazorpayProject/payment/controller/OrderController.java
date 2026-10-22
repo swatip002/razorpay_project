@@ -1,5 +1,6 @@
 package com.inquizi.RazorpayProject.payment.controller;
 
+import com.inquizi.RazorpayProject.merchant.security.MerchantContext;
 import com.inquizi.RazorpayProject.payment.dto.request.CreateOrderRequest;
 import com.inquizi.RazorpayProject.payment.dto.response.OrderResponse;
 import com.inquizi.RazorpayProject.payment.service.OrderService;
@@ -19,12 +20,12 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class OrderController {
 
+    private final MerchantContext merchantContext;
     private final OrderService orderService;
-    UUID merchantId = UUID.fromString("1f6caca9-cab9-40cd-a491-a714146e5a55"); //TODO: replace it with MerchantContext
 
     @PostMapping
     public ResponseEntity<OrderResponse> create(@RequestBody @Valid CreateOrderRequest request){
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(orderService.create(merchantId, request));
+                .body(orderService.create(merchantContext.getMerchantId(), request));
     }
 }
