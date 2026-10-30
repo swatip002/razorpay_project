@@ -2,6 +2,7 @@ package com.inquizi.RazorpayProject.merchant.service.impl;
 
 import com.inquizi.RazorpayProject.common.exception.ResourceNotFoundException;
 import com.inquizi.RazorpayProject.common.util.RandomizerUtil;
+import com.inquizi.RazorpayProject.merchant.cache.ApiKeyCache;
 import com.inquizi.RazorpayProject.merchant.dto.request.CreateApiKeyRequest;
 import com.inquizi.RazorpayProject.merchant.dto.response.ApiKeyCreateResponse;
 import com.inquizi.RazorpayProject.merchant.dto.response.ApiKeyResponse;
@@ -32,6 +33,7 @@ public class ApiKeyServiceImpl implements ApiKeyService {
     private final ApiKeyRepository apiKeyRepository;
     private final ApiKeyMapper apiKeyMapper;
     private BCryptPasswordEncoder BCRYPT = new BCryptPasswordEncoder();
+    private final ApiKeyCache apiKeyCache;
 
     @Override
     @Transactional
@@ -66,6 +68,7 @@ public class ApiKeyServiceImpl implements ApiKeyService {
                 .filter(k -> k.getMerchant().getId().equals(merchantId))
                 .orElseThrow(() -> new ResourceNotFoundException("ApiKey", keyId));
         apiKey.setEnabled(false);
+        apiKeyCache.evict(apiKey.getKeyId());
     }
 
     @Override
@@ -81,6 +84,9 @@ public class ApiKeyServiceImpl implements ApiKeyService {
         apiKey.setKeySecretHash(BCRYPT.encode(newRawSecret));
         apiKey.setRotatedAt(LocalDateTime.now());
         apiKey.setGracePeriodExpiresAt(LocalDateTime.now().plusHours(24));
+        apiKey = apiKeyRepository.save(apiKey);
+
+        apiKeyCache.evict(apiKey.getKeyId());
 
         return new ApiKeyCreateResponse(apiKey.getId(), apiKey.getKeyId(),
                 newRawSecret, apiKey.getEnvironment());
