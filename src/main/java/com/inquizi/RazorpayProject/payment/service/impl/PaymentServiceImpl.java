@@ -40,8 +40,11 @@ public class PaymentServiceImpl implements PaymentService {
     @Transactional
     public PaymentResponse initiate(UUID merchantId, PaymentInitRequest request) {
 
-        OrderRecord order = orderRepository.findByIdAndMerchantId(request.orderId(), merchantId)
-                .orElseThrow(()-> new ResourceNotFoundException("Order", request.orderId()));
+//        OrderRecord order = orderRepository.findByIdAndMerchantId(request.orderId(), merchantId)
+//                .orElseThrow(()-> new ResourceNotFoundException("Order", request.orderId()));
+
+        OrderRecord order = orderRepository.findByIdAndMerchantIdForUpdate(request.orderId(), merchantId)
+                .orElseThrow(() -> new ResourceNotFoundException("Order", request.orderId()));
 
         if(order.getOrderStatus() != OrderStatus.CREATED && order.getOrderStatus() != OrderStatus.ATTEMPTED ){
             throw new BusinessRuleViolationException("ORDER_NOT_PAYABLE",
@@ -121,8 +124,11 @@ public class PaymentServiceImpl implements PaymentService {
     @Override
     public void resolveAuthorization(UUID paymentId, boolean approve, String bankRef, String errorCode, String errorDescription) {
 
-        Payment payment = paymentRepository.findById(paymentId)
-                .orElseThrow(()-> new ResourceNotFoundException("Payment", paymentId));
+//        Payment payment = paymentRepository.findById(paymentId)
+//                .orElseThrow(()-> new ResourceNotFoundException("Payment", paymentId));
+
+        Payment payment = paymentRepository.findByIdForUpdate(paymentId)
+                .orElseThrow(() -> new ResourceNotFoundException("Payment", paymentId));
 
         if (payment.getStatus() != PaymentStatus.AUTHORIZING) {
             log.warn("Payment is not in Authorizing state, paymentID: {}, status: {}", paymentId, payment.getStatus());

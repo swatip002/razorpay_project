@@ -4,6 +4,7 @@ import com.inquizi.RazorpayProject.common.enums.OrderStatus;
 import com.inquizi.RazorpayProject.common.exception.BusinessRuleViolationException;
 import com.inquizi.RazorpayProject.common.exception.DuplicateResourceException;
 import com.inquizi.RazorpayProject.common.exception.ResourceNotFoundException;
+import com.inquizi.RazorpayProject.merchant.service.CustomerService;
 import com.inquizi.RazorpayProject.payment.dto.request.CreateOrderRequest;
 import com.inquizi.RazorpayProject.payment.dto.response.OrderResponse;
 import com.inquizi.RazorpayProject.payment.dto.response.PaymentResponse;
@@ -34,6 +35,7 @@ public class OrderServiceImpl implements OrderService {
     private final PaymentRepository paymentRepository;
     private final PaymentMapper paymentMapper;
     private final OrderMapper orderMapper;
+    private final CustomerService customerService;
 
     @Value("${payment.order.default-order-expiry-minutes:30}")
     private int defaultOrderExpiryMinutes;
@@ -45,11 +47,21 @@ public class OrderServiceImpl implements OrderService {
             throw new DuplicateResourceException("ORDER_RECEIPT_DUPLICATE", "Order with receipt already exists: "+request.receipt());
         }
 
+        UUID customerId = null;
+        if (request.customer() != null) {
+            customerId = customerService.findOrCreate(merchantId,
+                    request.customer().email(),
+                    request.customer().name(),
+                    request.customer().phone()
+            );
+        }
+
         OrderRecord order = OrderRecord.builder()
                 .receipt(request.receipt())
                 .amount(request.amount())
                 .notes(request.notes())
                 .merchantId(merchantId)
+                .customerId(customerId)
                 .orderStatus(OrderStatus.CREATED)
                 .expiresAt(request.expiresAt() != null ? request.expiresAt() :
                         LocalDateTime.now().plusMinutes(defaultOrderExpiryMinutes))
