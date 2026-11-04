@@ -2,6 +2,7 @@ package com.inquizi.RazorpayProject.operations.entity;
 
 import com.inquizi.RazorpayProject.common.entity.BaseEntity;
 import jakarta.persistence.*;
+import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -11,6 +12,11 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "dlq_event")
+@Builder
+@Getter
+@Setter
+@RequiredArgsConstructor
+@AllArgsConstructor
 public class DlqEvent extends BaseEntity {
 
     @Id
@@ -21,7 +27,7 @@ public class DlqEvent extends BaseEntity {
     private UUID merchantId;
 
     @OneToOne(fetch = FetchType.LAZY)
-    private WebHookEvent webHookEvent;
+    private WebhookEvent webhookEvent;
 
     @Column(length = 1000)
     private String finalError;

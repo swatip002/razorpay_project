@@ -3,6 +3,7 @@ package com.inquizi.RazorpayProject.operations.entity;
 import com.inquizi.RazorpayProject.common.entity.BaseEntity;
 import com.inquizi.RazorpayProject.common.enums.WebhookEventStatus;
 import jakarta.persistence.*;
+import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -12,7 +13,12 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "webhook_event")
-public class WebHookEvent extends BaseEntity {
+@Builder
+@Getter
+@Setter
+@AllArgsConstructor
+@RequiredArgsConstructor
+public class WebhookEvent extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -39,6 +45,7 @@ public class WebHookEvent extends BaseEntity {
     private WebhookEventStatus status;
 
     @Column(nullable = false)
+    @Builder.Default
     private Integer attempts = 0;
 
     private LocalDateTime nextRetryAt;

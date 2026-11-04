@@ -13,8 +13,6 @@ import java.util.Base64;
 @Configuration
 public class VaultEncryptionConfig {
 
-    @Value("${vault.master-key}")
-    private String masterKey;
 
     public static BytesEncryptor panEncrypter(byte[] dek) {
         SecretKeySpec decKey = new SecretKeySpec(dek, "AES");
@@ -22,12 +20,4 @@ public class VaultEncryptionConfig {
                 AesBytesEncryptor.CipherAlgorithm.GCM);
     }
 
-    @Bean
-    public BytesEncryptor dekEncrypter() {
-        byte[] masterKeyBytes = Base64.getDecoder().decode(masterKey);
-        SecretKeySpec masterDecKey = new SecretKeySpec(masterKeyBytes, "AES");
-        return new AesBytesEncryptor(masterDecKey, KeyGenerators.secureRandom(12),
-                AesBytesEncryptor.CipherAlgorithm.GCM);
-
-    }
 }

@@ -1,9 +1,15 @@
 package com.inquizi.RazorpayProject.operations.entity;
 
 import jakarta.persistence.*;
+import lombok.*;
 
 @Entity
 @Table(name = "settlement_payment")
+@Builder
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class SettlementPayment {
 
     @EmbeddedId

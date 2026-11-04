@@ -4,16 +4,14 @@ import com.inquizi.RazorpayProject.common.entity.BaseEntity;
 import com.inquizi.RazorpayProject.common.entity.Money;
 import com.inquizi.RazorpayProject.common.enums.SettlementStatus;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
 @Table(name = "settlement")
+@Builder
 @Getter
 @Setter
 @AllArgsConstructor
@@ -70,4 +68,6 @@ public class Settlement extends BaseEntity {
     private String bankReference;
 
     private LocalDateTime processedAt;
+
+    private String failureReason;
 }
